@@ -68,6 +68,8 @@
   .skill-tag.cyan:hover { box-shadow:0 0 20px rgba(0,212,255,0.2); }
   .skill-tag.green { color:var(--green); border-color:rgba(6,214,160,0.3); }
   .skill-tag.green:hover { box-shadow:0 0 20px rgba(6,214,160,0.2); }
+  .skill-tag.orange { color:var(--orange); border-color:rgba(255,107,53,0.3); }
+  .skill-tag.orange:hover { box-shadow:0 0 20px rgba(255,107,53,0.2); }
   .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
   .project-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.75rem; transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s; position:relative; overflow:hidden; }
   .project-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--accent1,#FF3CAC22),var(--accent2,#2B86C522)); opacity:0; transition:opacity 0.3s; }
@@ -134,7 +136,7 @@
 <section id="hero">
   <span class="hero-tag">✦ Available for opportunities</span>
   <h1 class="hero-name"><span class="grad">Divyasri N</span></h1>
-  <p class="hero-role">Aspiring Web Developer · Full-Stack &amp; UI/UX</p>
+  <p class="hero-role">Aspiring Web Developer · MERN-Stack &amp; UI/UX</p>
   <p class="hero-desc">Passionate about building scalable, user-friendly applications with clean code and thoughtful design. Currently pursuing B.E in Computer Science &amp; Design at SNS College of Engineering.</p>
   <div class="hero-btns">
     <a href="#projects" class="btn-grad">View My Work</a>
@@ -220,6 +222,16 @@
       <div class="project-tech"><span class="tech-pill">HTML</span><span class="tech-pill">CSS</span><span class="tech-pill">JavaScript</span></div>
       <div class="project-links">
         <a href="https://github.com/Divyasri-N" target="_blank" class="project-link link-gh">↗ GitHub</a>
+      </div>
+    </div>
+    <div class="project-card" style="--accent1:#FF6B3522;--accent2:#784BA022;">
+      <p class="project-num" style="color:var(--orange);">05 ✦</p>
+      <h3 class="project-name">Project Tracker</h3>
+      <p class="project-desc">React-based task management app with three views — Kanban, List, and Timeline — featuring priority levels, assignees, due dates, and status tracking.</p>
+      <div class="project-tech"><span class="tech-pill">React</span><span class="tech-pill">TypeScript</span><span class="tech-pill">Tailwind CSS</span><span class="tech-pill">PostCSS</span><span class="tech-pill">Context API</span><span class="tech-pill">Create React App</span></div>
+      <div class="project-links">
+        <a href="https://github.com/Divyasri-N/project-tracker-ui" target="_blank" class="project-link link-gh">↗ GitHub</a>
+        <a href="https://project-tracker-ui-two.vercel.app/" target="_blank" class="project-link link-live">↗ Live Demo</a>
       </div>
     </div>
   </div>
