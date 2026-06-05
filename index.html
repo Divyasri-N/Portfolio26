@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divyasri N — Web Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF3CAC;
+    --purple: #784BA0;
+    --blue: #2B86C5;
+    --cyan: #00D4FF;
+    --yellow: #FFD60A;
+    --orange: #FF6B35;
+    --green: #06D6A0;
+    --bg: #0a0a0f;
+    --card: #111118;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0f0f5;
+    --muted: #888899;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+  .bg-blobs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18; animation: float 12s ease-in-out infinite; }
+  .blob1 { width: 500px; height: 500px; background: var(--pink); top: -150px; left: -100px; animation-delay: 0s; }
+  .blob2 { width: 400px; height: 400px; background: var(--blue); top: 20%; right: -100px; animation-delay: 3s; }
+  .blob3 { width: 350px; height: 350px; background: var(--purple); bottom: 20%; left: 10%; animation-delay: 6s; }
+  .blob4 { width: 300px; height: 300px; background: var(--cyan); bottom: -100px; right: 20%; animation-delay: 2s; }
+  @keyframes float { 0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-30px) scale(1.05);} }
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:1.2rem 2rem; display:flex; justify-content:space-between; align-items:center; backdrop-filter:blur(20px); background:rgba(10,10,15,0.7); border-bottom:1px solid var(--border); }
+  .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.3rem; background:linear-gradient(90deg,var(--pink),var(--cyan)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:0.9rem; font-weight:500; transition:color 0.2s; position:relative; }
+  .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:linear-gradient(90deg,var(--pink),var(--cyan)); transition:width 0.3s; border-radius:2px; }
+  .nav-links a:hover { color:var(--text); }
+  .nav-links a:hover::after { width:100%; }
+  section { position:relative; z-index:1; padding:6rem 2rem; max-width:1000px; margin:0 auto; }
+  #hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding-top:8rem; }
+  .hero-tag { display:inline-block; font-size:0.8rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--cyan); border:1px solid rgba(0,212,255,0.3); padding:6px 16px; border-radius:100px; margin-bottom:1.5rem; animation:fadeUp 0.6s ease both; }
+  .hero-name { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(3rem,8vw,6rem); line-height:1; margin-bottom:0.5rem; animation:fadeUp 0.6s ease 0.1s both; }
+  .hero-name .grad { background:linear-gradient(135deg,var(--pink) 0%,var(--purple) 40%,var(--cyan) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .hero-role { font-family:'Syne',sans-serif; font-size:clamp(1.2rem,3vw,1.8rem); font-weight:600; color:var(--muted); margin-bottom:1.5rem; animation:fadeUp 0.6s ease 0.2s both; }
+  .hero-desc { font-size:1.05rem; color:var(--muted); max-width:520px; line-height:1.8; margin-bottom:2.5rem; animation:fadeUp 0.6s ease 0.3s both; }
+  .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp 0.6s ease 0.4s both; }
+  .btn-grad { padding:12px 28px; border-radius:100px; font-weight:600; font-size:0.95rem; cursor:pointer; border:none; background:linear-gradient(135deg,var(--pink),var(--purple),var(--blue)); color:white; text-decoration:none; transition:transform 0.2s,box-shadow 0.2s; box-shadow:0 0 30px rgba(255,60,172,0.3); }
+  .btn-grad:hover { transform:translateY(-2px); box-shadow:0 0 40px rgba(255,60,172,0.5); }
+  .btn-outline { padding:12px 28px; border-radius:100px; font-weight:600; font-size:0.95rem; cursor:pointer; background:transparent; color:var(--text); border:1px solid var(--border); text-decoration:none; transition:border-color 0.2s,background 0.2s; }
+  .btn-outline:hover { border-color:rgba(255,255,255,0.3); background:rgba(255,255,255,0.05); }
+  .hero-socials { display:flex; gap:1rem; margin-top:3rem; animation:fadeUp 0.6s ease 0.5s both; flex-wrap:wrap; }
+  .social-link { color:var(--muted); text-decoration:none; font-size:0.85rem; display:flex; align-items:center; gap:6px; transition:color 0.2s; }
+  .social-link:hover { color:var(--cyan); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+  .sec-header { display:flex; align-items:center; gap:1rem; margin-bottom:3rem; }
+  .sec-num { font-family:'Syne',sans-serif; font-size:0.8rem; font-weight:700; color:var(--pink); letter-spacing:0.1em; }
+  .sec-title { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--text); }
+  .sec-line { flex:1; height:1px; background:linear-gradient(90deg,var(--border),transparent); }
+  .skills-categories { display:flex; flex-direction:column; gap:1.5rem; }
+  .skill-group-label { font-size:0.78rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:0.75rem; }
+  .skill-tags { display:flex; flex-wrap:wrap; gap:10px; }
+  .skill-tag { font-size:0.88rem; font-weight:500; padding:7px 18px; border-radius:100px; border:1px solid var(--border); background:var(--card); transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s; cursor:default; }
+  .skill-tag:hover { transform:translateY(-2px); }
+  .skill-tag.pink { color:var(--pink); border-color:rgba(255,60,172,0.3); }
+  .skill-tag.pink:hover { box-shadow:0 0 20px rgba(255,60,172,0.2); }
+  .skill-tag.cyan { color:var(--cyan); border-color:rgba(0,212,255,0.3); }
+  .skill-tag.cyan:hover { box-shadow:0 0 20px rgba(0,212,255,0.2); }
+  .skill-tag.green { color:var(--green); border-color:rgba(6,214,160,0.3); }
+  .skill-tag.green:hover { box-shadow:0 0 20px rgba(6,214,160,0.2); }
+  .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+  .project-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.75rem; transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s; position:relative; overflow:hidden; }
+  .project-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--accent1,#FF3CAC22),var(--accent2,#2B86C522)); opacity:0; transition:opacity 0.3s; }
+  .project-card:hover { transform:translateY(-6px); box-shadow:0 20px 60px rgba(0,0,0,0.4); border-color:rgba(255,255,255,0.15); }
+  .project-card:hover::before { opacity:1; }
+  .project-num { font-family:'Syne',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:0.1em; margin-bottom:1rem; position:relative; }
+  .project-name { font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:700; color:var(--text); margin-bottom:0.75rem; position:relative; }
+  .project-desc { font-size:0.9rem; color:var(--muted); line-height:1.7; margin-bottom:1.25rem; position:relative; }
+  .project-tech { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:1.25rem; position:relative; }
+  .tech-pill { font-size:0.75rem; padding:3px 10px; border-radius:100px; background:rgba(255,255,255,0.05); border:1px solid var(--border); color:var(--muted); }
+  .project-links { display:flex; gap:12px; position:relative; }
+  .project-link { font-size:0.82rem; font-weight:600; text-decoration:none; display:flex; align-items:center; gap:5px; transition:opacity 0.2s; }
+  .project-link:hover { opacity:0.7; }
+  .link-gh { color:var(--text); }
+  .link-live { color:var(--cyan); }
+  .exp-timeline { position:relative; padding-left:2rem; }
+  .exp-timeline::before { content:''; position:absolute; left:0; top:8px; bottom:0; width:1px; background:linear-gradient(180deg,var(--pink),var(--blue),transparent); }
+  .exp-item { position:relative; margin-bottom:2.5rem; }
+  .exp-dot { position:absolute; left:-2.4rem; top:6px; width:12px; height:12px; border-radius:50%; background:linear-gradient(135deg,var(--pink),var(--cyan)); box-shadow:0 0 15px rgba(255,60,172,0.5); }
+  .exp-date { font-size:0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--pink); margin-bottom:0.4rem; }
+  .exp-role { font-family:'Syne',sans-serif; font-size:1.15rem; font-weight:700; color:var(--text); margin-bottom:0.25rem; }
+  .exp-company { font-size:0.9rem; color:var(--cyan); }
+  .edu-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.75rem 2rem; display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; }
+  .edu-degree { font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:0.4rem; }
+  .edu-school { font-size:0.9rem; color:var(--cyan); margin-bottom:0.4rem; }
+  .edu-gpa { display:inline-block; font-size:0.82rem; font-weight:600; padding:4px 14px; border-radius:100px; background:rgba(6,214,160,0.1); color:var(--green); border:1px solid rgba(6,214,160,0.2); }
+  .edu-year { font-family:'Syne',sans-serif; font-size:0.85rem; font-weight:700; color:var(--muted); white-space:nowrap; }
+  .certs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
+  .cert-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.25rem 1.5rem; display:flex; align-items:flex-start; gap:1rem; transition:border-color 0.2s,transform 0.2s; }
+  .cert-card:hover { border-color:rgba(255,214,10,0.4); transform:translateY(-3px); }
+  .cert-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+  .cert-name { font-size:0.9rem; font-weight:600; color:var(--text); margin-bottom:3px; }
+  .cert-by { font-size:0.78rem; color:var(--muted); }
+  .contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
+  .contact-item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.25rem; text-decoration:none; transition:transform 0.2s,border-color 0.2s; display:flex; align-items:center; gap:1rem; }
+  .contact-item:hover { transform:translateY(-3px); }
+  .contact-icon { width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .contact-label { font-size:0.75rem; color:var(--muted); margin-bottom:2px; }
+  .contact-val { font-size:0.88rem; font-weight:600; color:var(--text); word-break:break-all; }
+  footer { position:relative; z-index:1; text-align:center; padding:2rem; border-top:1px solid var(--border); color:var(--muted); font-size:0.85rem; }
+  footer span { background:linear-gradient(90deg,var(--pink),var(--cyan)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; font-weight:600; }
+  .icon { width:16px; height:16px; display:inline-block; vertical-align:middle; }
+  @media(max-width:600px) { .nav-links { display:none; } section { padding:4rem 1.2rem; } }
+</style>
+</head>
+<body>
+<div class="bg-blobs">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="blob blob4"></div>
+</div>
+
+<nav>
+  <div class="nav-logo">Divyasri N</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <span class="hero-tag">✦ Available for opportunities</span>
+  <h1 class="hero-name"><span class="grad">Divyasri N</span></h1>
+  <p class="hero-role">Aspiring Web Developer · Full-Stack &amp; UI/UX</p>
+  <p class="hero-desc">Passionate about building scalable, user-friendly applications with clean code and thoughtful design. Currently pursuing B.E in Computer Science &amp; Design at SNS College of Engineering.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-grad">View My Work</a>
+    <a href="#contact" class="btn-outline">Get In Touch</a>
+  </div>
+  <div class="hero-socials">
+    <a href="https://github.com/Divyasri-N" target="_blank" class="social-link">
+      <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+      GitHub
+    </a>
+    <a href="https://www.linkedin.com/in/divyasrinagaravi/" target="_blank" class="social-link">
+      <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a href="mailto:dhivyadhivyasri1234@gmail.com" class="social-link">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+      Email
+    </a>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-header"><span class="sec-num">01</span><h2 class="sec-title">Skills</h2><div class="sec-line"></div></div>
+  <div class="skills-categories">
+    <div>
+      <p class="skill-group-label">Technical</p>
+      <div class="skill-tags">
+        <span class="skill-tag pink">React.js</span><span class="skill-tag pink">Node.js</span><span class="skill-tag pink">TypeScript</span><span class="skill-tag pink">Express.js</span><span class="skill-tag pink">JavaScript</span><span class="skill-tag pink">HTML</span><span class="skill-tag pink">CSS</span><span class="skill-tag pink">Tailwind CSS</span><span class="skill-tag pink">MongoDB</span><span class="skill-tag pink">REST APIs</span><span class="skill-tag pink">Git</span>
+      </div>
+    </div>
+    <div>
+      <p class="skill-group-label">Design Tools</p>
+      <div class="skill-tags">
+        <span class="skill-tag cyan">Figma</span><span class="skill-tag cyan">Inkscape</span><span class="skill-tag cyan">Adobe</span>
+      </div>
+    </div>
+    <div>
+      <p class="skill-group-label">Soft Skills</p>
+      <div class="skill-tags">
+        <span class="skill-tag green">Leadership</span><span class="skill-tag green">Communication</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-header"><span class="sec-num">02</span><h2 class="sec-title">Projects</h2><div class="sec-line"></div></div>
+  <div class="projects-grid">
+    <div class="project-card" style="--accent1:#FF3CAC22;--accent2:#784BA022;">
+      <p class="project-num" style="color:var(--pink);">01 ✦</p>
+      <h3 class="project-name">NextHire AI</h3>
+      <p class="project-desc">AI-powered resume builder that helps users create professional, ATS-friendly resumes with intelligent content suggestions and real-time preview.</p>
+      <div class="project-tech"><span class="tech-pill">React.js</span><span class="tech-pill">Node.js</span><span class="tech-pill">Express.js</span><span class="tech-pill">MongoDB</span></div>
+      <div class="project-links">
+        <a href="https://github.com/Divyasri-N/NextHire-AI" target="_blank" class="project-link link-gh">↗ GitHub</a>
+        <a href="https://nexthire-ai-resume.netlify.app/" target="_blank" class="project-link link-live">↗ Live Demo</a>
+      </div>
+    </div>
+    <div class="project-card" style="--accent1:#00D4FF22;--accent2:#2B86C522;">
+      <p class="project-num" style="color:var(--cyan);">02 ✦</p>
+      <h3 class="project-name">CampusIQ</h3>
+      <p class="project-desc">College discovery and comparison platform for Indian students — search, filter, and compare colleges side by side with real data.</p>
+      <div class="project-tech"><span class="tech-pill">React.js</span><span class="tech-pill">Node.js</span><span class="tech-pill">Express.js</span><span class="tech-pill">MongoDB</span></div>
+      <div class="project-links">
+        <a href="https://github.com/Divyasri-N/Campusiq" target="_blank" class="project-link link-gh">↗ GitHub</a>
+        <a href="https://campusiq-search.netlify.app/" target="_blank" class="project-link link-live">↗ Live Demo</a>
+      </div>
+    </div>
+    <div class="project-card" style="--accent1:#06D6A022;--accent2:#2B86C522;">
+      <p class="project-num" style="color:var(--green);">03 ✦</p>
+      <h3 class="project-name">Finance Dashboard</h3>
+      <p class="project-desc">Dashboard to track income and expenses with real-time data visualization and MongoDB integration for persistent storage.</p>
+      <div class="project-tech"><span class="tech-pill">React.js</span><span class="tech-pill">Node.js</span><span class="tech-pill">Express.js</span><span class="tech-pill">MongoDB</span></div>
+      <div class="project-links">
+        <a href="https://github.com/Divyasri-N/Finance-Dashboard1" target="_blank" class="project-link link-gh">↗ GitHub</a>
+        <a href="https://finance-dasboard-divyasri.netlify.app/" target="_blank" class="project-link link-live">↗ Live Demo</a>
+      </div>
+    </div>
+    <div class="project-card" style="--accent1:#FFD60A22;--accent2:#FF6B3522;">
+      <p class="project-num" style="color:var(--yellow);">04 ✦</p>
+      <h3 class="project-name">Digital Pet Adoption</h3>
+      <p class="project-desc">Responsive platform for pet adoption with interactive UI, pet listing features, and a clean, engaging user experience.</p>
+      <div class="project-tech"><span class="tech-pill">HTML</span><span class="tech-pill">CSS</span><span class="tech-pill">JavaScript</span></div>
+      <div class="project-links">
+        <a href="https://github.com/Divyasri-N" target="_blank" class="project-link link-gh">↗ GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="sec-header"><span class="sec-num">03</span><h2 class="sec-title">Internship Experience</h2><div class="sec-line"></div></div>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <p class="exp-date">Nov 2025 – Dec 2025</p>
+      <h3 class="exp-role">UI/UX Intern</h3>
+      <p class="exp-company">Let's Game Tech</p>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <p class="exp-date">Dec 2024 – Jan 2025</p>
+      <h3 class="exp-role">Web Design Intern</h3>
+      <p class="exp-company">Webgen</p>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <p class="exp-date">Aug 2024</p>
+      <h3 class="exp-role">Web Design Intern</h3>
+      <p class="exp-company">Let's Game Tech</p>
+    </div>
+  </div>
+
+  <div class="sec-header" style="margin-top:3rem;"><span class="sec-num">04</span><h2 class="sec-title">Education</h2><div class="sec-line"></div></div>
+  <div class="edu-card">
+    <div>
+      <p class="edu-degree">B.E — Computer Science &amp; Design</p>
+      <p class="edu-school">SNS College of Engineering, Coimbatore</p>
+      <span class="edu-gpa">GPA: 8.2</span>
+    </div>
+    <p class="edu-year">2023 – 2027</p>
+  </div>
+
+  <div class="sec-header" style="margin-top:3rem;"><span class="sec-num">05</span><h2 class="sec-title">Certifications</h2><div class="sec-line"></div></div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon" style="background:rgba(0,120,212,0.15);">☁️</div>
+      <div><p class="cert-name">Microsoft Azure AI</p><p class="cert-by">Microsoft · 2026</p></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background:rgba(255,153,0,0.15);">🤖</div>
+      <div><p class="cert-name">AWS AI Practitioner (AI202)</p><p class="cert-by">Amazon Web Services · 2026</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="sec-header"><span class="sec-num">06</span><h2 class="sec-title">Contact</h2><div class="sec-line"></div></div>
+  <div class="contact-grid">
+    <a href="mailto:dhivyadhivyasri1234@gmail.com" class="contact-item" style="border-color:rgba(255,60,172,0.2);">
+      <div class="contact-icon" style="background:rgba(255,60,172,0.1);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF3CAC" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+      </div>
+      <div><p class="contact-label">Email</p><p class="contact-val">dhivyadhivyasri1234@gmail.com</p></div>
+    </a>
+    <a href="tel:6374985593" class="contact-item" style="border-color:rgba(0,212,255,0.2);">
+      <div class="contact-icon" style="background:rgba(0,212,255,0.1);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+      </div>
+      <div><p class="contact-label">Phone</p><p class="contact-val">6374985593</p></div>
+    </a>
+    <a href="https://www.linkedin.com/in/divyasrinagaravi/" target="_blank" class="contact-item" style="border-color:rgba(120,75,160,0.3);">
+      <div class="contact-icon" style="background:rgba(120,75,160,0.15);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#784BA0"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+      <div><p class="contact-label">LinkedIn</p><p class="contact-val">divyasrinagaravi</p></div>
+    </a>
+    <a href="https://github.com/Divyasri-N" target="_blank" class="contact-item" style="border-color:rgba(6,214,160,0.2);">
+      <div class="contact-icon" style="background:rgba(6,214,160,0.1);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#06D6A0"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+      </div>
+      <div><p class="contact-label">GitHub</p><p class="contact-val">Divyasri-N</p></div>
+    </a>
+  </div>
+</section>
+
+<footer><p>Designed &amp; Built by <span>Divyasri N</span> · 2026</p></footer>
+</body>
+</html>
